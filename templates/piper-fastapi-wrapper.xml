@@ -1,0 +1,33 @@
+<?xml version="1.0"?>
+<Container version="2">
+  <Name>Piper FastAPI Wrapper</Name>
+  <Repository>gnolnos/piper-fastapi-wrapper</Repository>
+  <Registry>https://hub.docker.com/r/gnolnos/piper-fastapi-wrapper/</Registry>
+  <Network>bridge</Network>
+  <MyIP/>
+  <MyMAC/>
+  <Shell>sh</Shell>
+  <Privileged>false</Privileged>
+  <Support>https://github.com/gnolnos/piper-fastapi-wrapper/issues</Support>
+  <Project>https://github.com/gnolnos/piper-fastapi-wrapper</Project>
+  <Overview>A thin FastAPI HTTP wrapper around the Piper text-to-speech engine: sends text to a running Piper server and returns the generated audio (WAV) over a simple GET/POST API.</Overview>
+  <Description>Exposes the Piper TTS engine as a clean HTTP API. Point it at a Piper server with <code>PIPER_HOST</code> / <code>PIPER_PORT</code>, pick a <code>VOICE</code> and optional <code>VOICE_LANGUAGES</code>, then call the HTTP endpoint to turn text into speech. Interactive docs are served at <code>/docs</code>.</Description>
+  <Category>Tools:Utilities</Category>
+  <WebUI>http://[IP]:[PORT:5002]/docs</WebUI>
+  <TemplateURL>https://raw.githubusercontent.com/gnolnos/unraid-ca-templates/main/templates/piper-fastapi-wrapper.xml</TemplateURL>
+  <Icon>https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/piper-logo.png</Icon>
+  <PortMap>
+    <Port>
+      <HostPort>5002</HostPort>
+      <ContainerPort>5002</ContainerPort>
+      <Protocol>tcp</Protocol>
+    </Port>
+  </PortMap>
+  <Config Name="Piper host" Target="PIPER_HOST" Default="" Mode="" Description="Host of the running Piper server (leave blank for the same machine)." Type="Variable" Display="always" Required="true" Mask="false"/>
+  <Config Name="Piper port" Target="PIPER_PORT" Default="10200" Mode="" Description="Port the Piper server listens on." Type="Variable" Display="always" Required="false" Mask="false">10200</Config>
+  <Config Name="Voice" Target="VOICE" Default="" Mode="" Description="Piper voice name to use for synthesis." Type="Variable" Display="always" Required="false" Mask="false"/>
+  <Config Name="Voices / languages" Target="VOICE_LANGUAGES" Default="" Mode="" Description="Optional comma-separated list of voices or language codes." Type="Variable" Display="advanced" Required="false" Mask="false"/>
+  <Config Name="API port" Target="API_PORT" Default="5002" Mode="" Description="Port the FastAPI wrapper listens on." Type="Variable" Display="advanced" Required="false" Mask="false">5002</Config>
+  <Config Name="PUID" Target="PUID" Default="99" Mode="" Description="User ID the app runs as (Unraid 'nobody' is 99)." Type="Variable" Display="advanced" Required="false" Mask="false">99</Config>
+  <Config Name="PGID" Target="PGID" Default="100" Mode="" Description="Group ID the app runs as (Unraid 'users' is 100)." Type="Variable" Display="advanced" Required="false" Mask="false">100</Config>
+</Container>

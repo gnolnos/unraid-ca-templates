@@ -1,0 +1,43 @@
+<?xml version="1.0"?>
+<Container version="2">
+  <Name>RomM</Name>
+  <Repository>ghcr.io/rommapp/romm:latest</Repository>
+  <Registry>https://ghcr.io</Registry>
+  <Network>bridge</Network>
+  <MyIP/>
+  <MyMAC/>
+  <Shell>bash</Shell>
+  <Privileged>false</Privileged>
+  <Support>https://github.com/rommapp/romm/issues</Support>
+  <Project>https://github.com/rommapp/romm</Project>
+  <Overview>A self-hosted, gaming-focused ROM manager and library with rich metadata scraping and artwork, paired with a MariaDB database.</Overview>
+  <Description>RomM scans your ROM library, pulls metadata and cover art from IGDB, RetroAchievements, ScreenScraper and HLTB, and presents a browsable, filterable game library in your browser. Needs a <b>MySQL/MariaDB</b> database (point at one with the DB_* variables). Mount your games under <code>/romm/library</code>. Set <code>ROMM_AUTH_SECRET_KEY</code> once to lock the WebUI.</Description>
+  <Category>Games:Utilities</Category>
+  <WebUI>http://[IP]:[PORT:8080]</WebUI>
+  <TemplateURL>https://raw.githubusercontent.com/gnolnos/unraid-ca-templates/main/templates/romm.xml</TemplateURL>
+  <Icon>https://raw.githubusercontent.com/rommapp/romm/master/frontend/public/apple-touch-icon.png</Icon>
+  <PortMap>
+    <Port>
+      <HostPort>8080</HostPort>
+      <ContainerPort>8080</ContainerPort>
+      <Protocol>tcp</Protocol>
+    </Port>
+  </PortMap>
+  <Config Name="Library" Target="/romm/library" Default="/mnt/user/roms" Mode="rw" Description="Your ROM library root. Subfolders become collections." Type="Path" Display="always" Required="true" Mask="false"/>
+  <Config Name="Config" Target="/romm/config" Default="/mnt/appdata/appdata/romm/config" Mode="rw" Description="Persistent RomM configuration and SQLite/state files." Type="Path" Display="always" Required="false" Mask="false"/>
+  <Config Name="Resources" Target="/romm/resources" Default="/mnt/appdata/appdata/romm/resources" Mode="rw" Description="Downloaded assets (covers, boxart, screenshots)." Type="Path" Display="always" Required="false" Mask="false"/>
+  <Config Name="Assets" Target="/romm/assets" Default="/mnt/appdata/appdata/romm/assets" Mode="rw" Description="Shared assets between scans." Type="Path" Display="always" Required="false" Mask="false"/>
+  <Config Name="DB host" Target="DB_HOST" Default="romm-db" Mode="" Description="Hostname of the MariaDB/MySQL server." Type="Variable" Display="always" Required="true" Mask="false">romm-db</Config>
+  <Config Name="DB port" Target="DB_PORT" Default="3306" Mode="" Description="Database port." Type="Variable" Display="advanced" Required="false" Mask="false">3306</Config>
+  <Config Name="DB name" Target="DB_NAME" Default="romm" Mode="" Description="Database name." Type="Variable" Display="advanced" Required="true" Mask="false">romm</Config>
+  <Config Name="DB user" Target="DB_USER" Default="romm" Mode="" Description="Database user." Type="Variable" Display="always" Required="true" Mask="false">romm</Config>
+  <Config Name="DB password" Target="DB_PASSWD" Default="" Mode="" Description="Database password." Type="Variable" Display="always" Required="true" Mask="true"/>
+  <Config Name="WebUI secret" Target="ROMM_AUTH_SECRET_KEY" Default="" Mode="" Description="Secret key that locks the RomM WebUI. Set once and keep it." Type="Variable" Display="always" Required="true" Mask="true"/>
+  <Config Name="IGDB client ID" Target="IGDB_CLIENT_ID" Default="" Mode="" Description="IGDB API client id for metadata scraping (optional)." Type="Variable" Display="advanced" Required="false" Mask="false"/>
+  <Config Name="IGDB client secret" Target="IGDB_CLIENT_SECRET" Default="" Mode="" Description="IGDB API client secret (optional)." Type="Variable" Display="advanced" Required="false" Mask="true"/>
+  <Config Name="RetroAchievements key" Target="RETROACHIEVEMENTS_API_KEY" Default="" Mode="" Description="RetroAchievements API key (optional)." Type="Variable" Display="advanced" Required="false" Mask="true"/>
+  <Config Name="ScreenScraper device id" Target="SCREENSCRAPER_DEV_ID" Default="" Mode="" Description="ScreenScraper device id (optional)." Type="Variable" Display="advanced" Required="false" Mask="false"/>
+  <Config Name="Scan workers" Target="SCAN_WORKERS" Default="4" Mode="" Description="Parallel scan workers." Type="Variable" Display="advanced" Required="false" Mask="false">4</Config>
+  <Config Name="PUID" Target="PUID" Default="99" Mode="" Description="User ID the app runs as (Unraid 'nobody' is 99)." Type="Variable" Display="advanced" Required="false" Mask="false">99</Config>
+  <Config Name="PGID" Target="PGID" Default="100" Mode="" Description="Group ID the app runs as (Unraid 'users' is 100)." Type="Variable" Display="advanced" Required="false" Mask="false">100</Config>
+</Container>

@@ -12,7 +12,7 @@
   <Overview>DEV / pre-release build of the gnolnos Optimisarr fork. Same FFmpeg media optimiser (verify, encode, rollback-safe replace in Plex/Jellyfin/Emby, CPU + Intel QSV/VA-API + NVIDIA NVENC + AMD AMF, remote sidecars), but pulled from the bleeding-edge dev branch instead of the stable `:unraid` image. Expect experimental endpoints and breaking changes — test before trusting on real libraries.</Overview>
   <Category>MediaApp:Video Tools:Utilities</Category>
   <WebUI>http://[IP]:[PORT:8787]/</WebUI>
-  <TemplateURL>https://raw.githubusercontent.com/gnolnos/unraid-templates/main/templates/optimisarr.dev.xml</TemplateURL>
+  <TemplateURL>https://raw.githubusercontent.com/gnolnos/unraid-ca-templates/main/templates/optimisarr.dev.xml</TemplateURL>
   <Icon>https://raw.githubusercontent.com/gnolnos/optimisarr/main/web/public/favicon-192.png</Icon>
   <ReadMe>https://github.com/gnolnos/optimisarr/blob/main/docs/setup/unraid.md</ReadMe>
   <License>https://github.com/gnolnos/optimisarr/blob/main/LICENSE</License>

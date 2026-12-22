@@ -1,0 +1,44 @@
+<?xml version="1.0"?>
+<Container version="2">
+  <Name>Wyoming Vietnamese ASR</Name>
+  <Repository>gnolnos/wyoming-vietnamese-asr</Repository>
+  <Registry>https://hub.docker.com/r/gnolnos/wyoming-vietnamese-asr/</Registry>
+  <Network>bridge</Network>
+  <MyIP/>
+  <MyMAC/>
+  <Shell>sh</Shell>
+  <Privileged>false</Privileged>
+  <Support>https://github.com/gnolnos/Wyoming-Vietnamese-ASR/issues</Support>
+  <Project>https://github.com/gnolnos/Wyoming-Vietnamese-ASR</Project>
+  <Overview>Vietnamese speech-to-text (ASR) server for Home Assistant and custom agents. Runs either an OpenAI-compatible FastAPI endpoint, a Wyoming protocol endpoint for Rhasspy/Home-Assistant STT, or both — select the MODE variable.</Overview>
+  <Description>Vietnamese ASR container built around a Zipformer RNN-T model (hynt/Zipformer-30M-RNNT-6000h). Choose the run mode with the <code>MODE</code> variable: <b>wyoming</b> (Rhasspy/Home Assistant stt via the Wyoming protocol on port 10400), <b>fastapi</b> (OpenAI-compatible transcription endpoint on port 8090), or <b>both</b> to serve both at once.<br/><br/>Download the model to a persistent path (<code>/app/model</code>) so it is kept across restarts. If the model is a HuggingFace gated repo, set <code>HF_TOKEN</code>.</Description>
+  <Category>Tools:Utilities</Category>
+  <WebUI>http://[IP]:[PORT:8090]/docs</WebUI>
+  <TemplateURL>https://raw.githubusercontent.com/gnolnos/unraid-ca-templates/main/templates/wyoming-vietnamese-asr.xml</TemplateURL>
+  <Icon>https://raw.githubusercontent.com/gnolnos/Wyoming-Vietnamese-ASR/main/wyoming_vietnamese_asr/icon.png</Icon>
+  <PortMap>
+    <Port>
+      <HostPort>8090</HostPort>
+      <ContainerPort>8090</ContainerPort>
+      <Protocol>tcp</Protocol>
+    </Port>
+    <Port>
+      <HostPort>10400</HostPort>
+      <ContainerPort>10400</ContainerPort>
+      <Protocol>tcp</Protocol>
+    </Port>
+  </PortMap>
+  <Config Name="Model path" Target="/app/model" Default="/mnt/appdata/appdata/vietnamese-asr" Mode="rw" Description="Persistent folder where the ASR model is stored and cached." Type="Path" Display="always" Required="true" Mask="false"/>
+  <Config Name="Run mode" Target="MODE" Default="both" Mode="" Description="Run mode: fastapi, wyoming, or both." Type="Variable" Display="always" Required="true" Mask="false">both</Config>
+  <Config Name="Model ID" Target="HF_MODEL_ID" Default="hynt/Zipformer-30M-RNNT-6000h" Mode="" Description="HuggingFace model id to download." Type="Variable" Display="always" Required="false" Mask="false">hynt/Zipformer-30M-RNNT-6000h</Config>
+  <Config Name="HF token" Target="HF_TOKEN" Default="" Mode="" Description="HuggingFace token, only needed for gated models." Type="Variable" Display="always" Required="false" Mask="true"/>
+  <Config Name="Provider" Target="PROVIDER" Default="cpu" Mode="" Description="Inference provider: cpu or cuda." Type="Variable" Display="advanced" Required="false" Mask="false">cpu</Config>
+  <Config Name="Use INT8" Target="USE_INT8" Default="" Mode="" Description="Quantize to INT8 on supported providers." Type="Variable" Display="advanced" Required="false" Mask="false"/>
+  <Config Name="Threads" Target="NUM_THREADS" Default="4" Mode="" Description="CPU threads for inference." Type="Variable" Display="advanced" Required="false" Mask="false">4</Config>
+  <Config Name="Sample rate" Target="SAMPLE_RATE" Default="16000" Mode="" Description="Audio sample rate." Type="Variable" Display="advanced" Required="false" Mask="false">16000</Config>
+  <Config Name="Force re-download" Target="FORCE_DOWNLOAD" Default="" Mode="" Description="Set 1 to re-download the model on launch." Type="Variable" Display="advanced" Required="false" Mask="false"/>
+  <Config Name="FastAPI port" Target="API_PORT" Default="8090" Mode="" Description="Port the OpenAI-compatible FastAPI endpoint listens on." Type="Variable" Display="advanced" Required="false" Mask="false">8090</Config>
+  <Config Name="Wyoming port" Target="SERVER_PORT" Default="10400" Mode="" Description="Port the Wyoming protocol endpoint listens on." Type="Variable" Display="advanced" Required="false" Mask="false">10400</Config>
+  <Config Name="PUID" Target="PUID" Default="99" Mode="" Description="User ID the app runs as (Unraid 'nobody' is 99)." Type="Variable" Display="advanced" Required="false" Mask="false">99</Config>
+  <Config Name="PGID" Target="PGID" Default="100" Mode="" Description="Group ID the app runs as (Unraid 'users' is 100)." Type="Variable" Display="advanced" Required="false" Mask="false">100</Config>
+</Container>

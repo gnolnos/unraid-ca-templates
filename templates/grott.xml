@@ -1,0 +1,29 @@
+<?xml version="1.0"?>
+<Container version="2">
+  <Name>Grott</Name>
+  <Repository>ledidobe/grott</Repository>
+  <Registry>https://hub.docker.com/r/ledidobe/grott/</Registry>
+  <Network>bridge</Network>
+  <MyIP/>
+  <MyMAC/>
+  <Shell>sh</Shell>
+  <Privileged>false</Privileged>
+  <Support>https://github.com/ledidob/Grott/issues</Support>
+  <Project>https://github.com/ledidob/Grott</Project>
+  <Overview>Growatt inverter monitoring: Grott listens for the inverter's push telemetry and relays/records it (for example to PVOutput), with a local web dashboard.</Overview>
+  <Description>Grott is a self-hosted telemetry collector for <b>GROWatt</b> solar inverters. Configure it via <code>grott.ini</code> (mounted read-write), give it the inverter's data port (default <code>5279</code>), and it captures the livestream and forwards it to the services you enable (e.g. PVOutput).</Description>
+  <Category>Tools:Utilities</Category>
+  <WebUI/>
+  <TemplateURL>https://raw.githubusercontent.com/gnolnos/unraid-ca-templates/main/templates/grott.xml</TemplateURL>
+  <ExtraParams>--user=99:100</ExtraParams>
+  <PortMap>
+    <Port>
+      <HostPort>5279</HostPort>
+      <ContainerPort>5279</ContainerPort>
+      <Protocol>tcp</Protocol>
+    </Port>
+  </PortMap>
+  <Config Name="Config (grott.ini)" Target="/app/grott.ini" Default="/mnt/appdata/appdata/grott/grott.ini" Mode="rw" Description="Grott configuration file (inverter endpoints, output services, units)." Type="Path" Display="always" Required="true" Mask="false"/>
+  <Config Name="Data port" Target="TCP_PORT_5279" Default="5279" Mode="tcp" Description="Host port the inverter pushes telemetry to." Type="Variable" Display="always" Required="false" Mask="false">5279</Config>
+  <Config Name="Timezone (TZ)" Target="TZ" Default="UTC" Mode="" Description="Container timezone." Type="Variable" Display="always" Required="false" Mask="false">UTC</Config>
+</Container>

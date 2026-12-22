@@ -12,7 +12,7 @@
   <Description>3DS CIA QR Server - a web page listing every <code>.cia</code> in a folder, each with a scannable QR code and a direct link.<br/><br/><b>Usage:</b> open <code>http://[IP]:8789/</code> from a phone/PC, then on the 3DS: <b>FBI → Remote Install → Scan QR Code</b> and scan the QR on screen.<br/><br/><b>Adding games:</b> just drop a <code>.cia</code> into the mounted folder and refresh the page - no restart, no cache. Downloads support HTTP Range (FBI can resume).<br/><br/><b>Note:</b> QR URLs follow the Host header, so open the page from any address the 3DS can reach (LAN IP or domain). The 3DS has old TLS - prefer plain HTTP on your LAN. Mount the CIA folder read-only (<code>:ro</code>) if you like.</Description>
   <Category>Tools:Utilities</Category>
   <WebUI>http://[IP]:[PORT:8789]/</WebUI>
-  <TemplateURL>https://raw.githubusercontent.com/gnolnos/unraid-templates/main/templates/3ds-qr-server.xml</TemplateURL>
+  <TemplateURL>https://raw.githubusercontent.com/gnolnos/unraid-ca-templates/main/templates/3ds-qr-server.xml</TemplateURL>
   <DonateText>Buy me a coffee</DonateText>
   <DonateLink>https://github.com/sponsors/gnolnos</DonateLink>
   <Icon>https://raw.githubusercontent.com/gnolnos/3ds-qr-server/main/images/3ds-qr-server.png</Icon>
