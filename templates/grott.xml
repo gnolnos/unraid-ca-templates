@@ -10,6 +10,7 @@
   <Privileged>false</Privileged>
   <Support>https://github.com/ledidob/Grott/issues</Support>
   <Project>https://github.com/ledidob/Grott</Project>
+  <Icon>https://raw.githubusercontent.com/home-assistant/brands/master/custom_integrations/grott/logo@2x.png</Icon>
   <Overview>Growatt inverter monitoring: Grott listens for the inverter's push telemetry and relays/records it (for example to PVOutput), with a local web dashboard.</Overview>
   <Description>Grott is a self-hosted telemetry collector for <b>GROWatt</b> solar inverters. Configure it via <code>grott.ini</code> (mounted read-write), give it the inverter's data port (default <code>5279</code>), and it captures the livestream and forwards it to the services you enable (e.g. PVOutput).</Description>
   <Category>Tools:Utilities</Category>
