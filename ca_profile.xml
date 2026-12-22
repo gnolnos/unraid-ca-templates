@@ -1,8 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
 <ca_profile>
-  <Author>Phan Son Long</Author>
-  <AuthorProfile>https://github.com/gnolnos</AuthorProfile>
-  <Support>https://github.com/gnolnos/unraid-ca-templates/issues</Support>
-  <Project>https://github.com/gnolnos/unraid-ca-templates</Project>
-  <DonateText>Buy me a coffee</DonateText>
-  <DonateLink>https://github.com/sponsors/gnolnos</DonateLink>
+  <Profile>
+    <Name>gnolnos</Name>
+    <Author>Phan Son Long</Author>
+    <About>Personal Unraid Community Applications templates for self-hosted apps: 3DS QR Server, Optimisarr (+ dev, + sidecar), Grott, RomM, Wyoming Vietnamese ASR, Piper FastAPI wrapper, and gnolnos Portfolio.</About>
+    <MoreInfo>Standard CA templates only; internal appmigrate templates are kept private.</MoreInfo>
+    <Support>https://github.com/gnolnos/unraid-ca-templates/issues</Support>
+    <Project>https://github.com/gnolnos/unraid-ca-templates</Project>
+    <Code>https://github.com/gnolnos/unraid-ca-templates</Code>
+    <DonateText>Buy me a coffee</DonateText>
+    <DonateLink>https://github.com/sponsors/gnolnos</DonateLink>
+  </Profile>
 </ca_profile>
