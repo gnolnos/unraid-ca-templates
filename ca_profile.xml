@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <CommunityApplications>
-  <Profile>Personal Unraid Community Applications templates maintained by gnolnos (Phan Son Long): self-hosted apps including **3DS QR Server**, **Optimisarr** (dev + sidecar), **Grott**, **RomM**, **Wyoming Vietnamese ASR**, **Piper FastAPI wrapper**, and **gnolnos Portfolio**. Standard CA templates only; internal appmigrate templates are kept private. Support and issues via the repository issue tracker.</Profile>
+  <Profile>Personal Unraid Community Applications templates maintained by gnolnos (Phan Son Long): self-hosted apps including **3DS QR Server**, **Grott**, **RomM**, **Wyoming Vietnamese ASR**, **Piper FastAPI wrapper**, and **gnolnos Portfolio**. Standard CA templates only; internal appmigrate templates are kept private. Support and issues via the repository issue tracker.</Profile>
   <Icon>https://raw.githubusercontent.com/gnolnos/mos-templates/main/images/gnolnos-portfolio.png</Icon>
   <WebPage>https://github.com/gnolnos/unraid-ca-templates</WebPage>
   <DonateText>Buy me a coffee</DonateText>
