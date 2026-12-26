@@ -17,14 +17,7 @@
   <WebUI/>
   <TemplateURL>https://raw.githubusercontent.com/gnolnos/unraid-ca-templates/main/templates/grott.xml</TemplateURL>
   <ExtraParams>--user=99:100</ExtraParams>
-  <PortMap>
-    <Port>
-      <HostPort>5279</HostPort>
-      <ContainerPort>5279</ContainerPort>
-      <Protocol>tcp</Protocol>
-    </Port>
-  </PortMap>
+  <Config Name="Data port" Target="5279" Default="5279" Mode="tcp" Description="Host port the inverter pushes telemetry to." Type="Port" Display="always" Required="true" Mask="false">5279</Config>
   <Config Name="Config (grott.ini)" Target="/app/grott.ini" Default="/mnt/appdata/appdata/grott/grott.ini" Mode="rw" Description="Grott configuration file (inverter endpoints, output services, units)." Type="Path" Display="always" Required="true" Mask="false"/>
-  <Config Name="Data port" Target="TCP_PORT_5279" Default="5279" Mode="tcp" Description="Host port the inverter pushes telemetry to." Type="Variable" Display="always" Required="false" Mask="false">5279</Config>
   <Config Name="Timezone (TZ)" Target="TZ" Default="UTC" Mode="" Description="Container timezone." Type="Variable" Display="always" Required="false" Mask="false">UTC</Config>
 </Container>

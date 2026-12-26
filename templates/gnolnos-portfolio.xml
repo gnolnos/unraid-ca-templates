@@ -17,11 +17,5 @@
   <DonateLink>https://github.com/sponsors/gnolnos</DonateLink>
   <Icon>https://raw.githubusercontent.com/gnolnos/mos-templates/main/images/gnolnos-portfolio.png</Icon>
   <Date>2026-11-26</Date>
-  <PortMap>
-    <Port>
-      <HostPort>80</HostPort>
-      <ContainerPort>80</ContainerPort>
-      <Protocol>tcp</Protocol>
-    </Port>
-  </PortMap>
+  <Config Name="WebUI" Target="80" Default="8159" Mode="tcp" Description="Host port for the web page." Type="Port" Display="always" Required="true" Mask="false">8159</Config>
 </Container>
