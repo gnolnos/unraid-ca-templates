@@ -17,13 +17,7 @@
   <DonateLink>https://github.com/sponsors/gnolnos</DonateLink>
   <Icon>https://raw.githubusercontent.com/gnolnos/3ds-qr-server/main/images/3ds-qr-server.png</Icon>
   <Date>2026-12-07</Date>
-  <PortMap>
-    <Port>
-      <HostPort>8789</HostPort>
-      <ContainerPort>8000</ContainerPort>
-      <Protocol>tcp</Protocol>
-    </Port>
-  </PortMap>
+  <Config Name="WebUI" Target="8000" Default="8789" Mode="tcp" Description="Host port for the web page." Type="Port" Display="always" Required="true" Mask="false">8789</Config>
   <Config Name="CIA directory" Target="/data" Default="/mnt/user/Migration_Zone/backup 3DS/cias" Mode="ro" Description="Folder containing your .cia files. Drop a new .cia in and refresh the page - no restart needed." Type="Path" Display="always" Required="true" Mask="false"/>
   <Config Name="PORT" Target="PORT" Default="8000" Mode="" Description="Container port (mapped to host port 8789)." Type="Variable" Display="advanced" Required="false" Mask="false"/>
 </Container>

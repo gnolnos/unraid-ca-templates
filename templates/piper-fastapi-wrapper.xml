@@ -16,13 +16,7 @@
   <WebUI>http://[IP]:[PORT:5002]/docs</WebUI>
   <TemplateURL>https://raw.githubusercontent.com/gnolnos/unraid-ca-templates/main/templates/piper-fastapi-wrapper.xml</TemplateURL>
   <Icon>https://raw.githubusercontent.com/linuxserver/docker-templates/master/linuxserver.io/img/piper-logo.png</Icon>
-  <PortMap>
-    <Port>
-      <HostPort>5002</HostPort>
-      <ContainerPort>5002</ContainerPort>
-      <Protocol>tcp</Protocol>
-    </Port>
-  </PortMap>
+  <Config Name="API" Target="5002" Default="5002" Mode="tcp" Description="Host port for the HTTP API." Type="Port" Display="always" Required="true" Mask="false">5002</Config>
   <Config Name="Piper host" Target="PIPER_HOST" Default="" Mode="" Description="Host of the running Piper server (leave blank for the same machine)." Type="Variable" Display="always" Required="true" Mask="false"/>
   <Config Name="Piper port" Target="PIPER_PORT" Default="10200" Mode="" Description="Port the Piper server listens on." Type="Variable" Display="always" Required="false" Mask="false">10200</Config>
   <Config Name="Voice" Target="VOICE" Default="" Mode="" Description="Piper voice name to use for synthesis." Type="Variable" Display="always" Required="false" Mask="false"/>

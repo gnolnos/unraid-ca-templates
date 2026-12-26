@@ -16,18 +16,8 @@
   <WebUI>http://[IP]:[PORT:8090]/docs</WebUI>
   <TemplateURL>https://raw.githubusercontent.com/gnolnos/unraid-ca-templates/main/templates/wyoming-vietnamese-asr.xml</TemplateURL>
   <Icon>https://raw.githubusercontent.com/gnolnos/Wyoming-Vietnamese-ASR/main/wyoming_vietnamese_asr/icon.png</Icon>
-  <PortMap>
-    <Port>
-      <HostPort>8090</HostPort>
-      <ContainerPort>8090</ContainerPort>
-      <Protocol>tcp</Protocol>
-    </Port>
-    <Port>
-      <HostPort>10400</HostPort>
-      <ContainerPort>10400</ContainerPort>
-      <Protocol>tcp</Protocol>
-    </Port>
-  </PortMap>
+  <Config Name="FastAPI" Target="8090" Default="8090" Mode="tcp" Description="Host port for the OpenAI-compatible API." Type="Port" Display="always" Required="true" Mask="false">8090</Config>
+  <Config Name="Wyoming" Target="10400" Default="10400" Mode="tcp" Description="Host port for the Wyoming protocol." Type="Port" Display="always" Required="true" Mask="false">10400</Config>
   <Config Name="Model path" Target="/app/model" Default="/mnt/appdata/appdata/vietnamese-asr" Mode="rw" Description="Persistent folder where the ASR model is stored and cached." Type="Path" Display="always" Required="true" Mask="false"/>
   <Config Name="Run mode" Target="MODE" Default="both" Mode="" Description="Run mode: fastapi, wyoming, or both." Type="Variable" Display="always" Required="true" Mask="false">both</Config>
   <Config Name="Model ID" Target="HF_MODEL_ID" Default="hynt/Zipformer-30M-RNNT-6000h" Mode="" Description="HuggingFace model id to download." Type="Variable" Display="always" Required="false" Mask="false">hynt/Zipformer-30M-RNNT-6000h</Config>
